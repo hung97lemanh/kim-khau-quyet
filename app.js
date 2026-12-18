@@ -379,4 +379,22 @@ if (typeof document !== 'undefined') {
   setNow();
   syncMode();
   render();
+
+  /* Tự cập nhật: GitHub Pages cho trình duyệt lưu trang 10 phút. Khi mở trang,
+     tải lại index.html thẳng từ máy chủ (đồng thời làm mới bản lưu trong trình duyệt);
+     nếu số phiên bản khác bản đang chạy thì tải lại trang một lần. */
+  (async () => {
+    try {
+      const meta = document.querySelector('meta[name="phien-ban"]');
+      const dangChay = meta ? meta.content : '';
+      const res = await fetch(location.pathname, { cache: 'reload' });
+      if (!res.ok) return;
+      const m = /<meta name="phien-ban" content="([^"]*)"/.exec(await res.text());
+      if (!m || m[1] === dangChay) return;
+      const khoa = `kkq-da-tai-lai-${m[1]}`;
+      if (sessionStorage.getItem(khoa)) return; // tránh tải lại liên tục
+      sessionStorage.setItem(khoa, '1');
+      location.reload();
+    } catch { /* mất mạng hoặc mở file trên máy: bỏ qua */ }
+  })();
 }
