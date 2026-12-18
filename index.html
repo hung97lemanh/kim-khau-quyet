@@ -12,6 +12,55 @@
     <p>Theo phép 起课法 (入式歌) trong <i>Kim Khẩu Quyết Huyền Cơ Thấu Giải – Quyển Thượng</i>.</p>
   </header>
 
+  <section class="wrap-guide">
+    <details class="card guide" id="huongDan">
+      <summary>Hướng dẫn cách dùng</summary>
+      <div class="guide-body">
+        <h3>Các bước lập khoá</h3>
+        <ol>
+          <li><b>Chọn ngày giờ xem.</b> Bấm <b>“Bây giờ”</b> để lấy giờ hiện tại, hoặc chọn ngày giờ người hỏi đến.
+            Múi giờ mặc định là giờ Việt Nam (UTC+7); nếu xem theo giờ nơi khác thì đổi múi giờ rồi bấm “Bây giờ” lại.</li>
+          <li><b>Chọn địa phân</b> (地分): phương người hỏi đi đến, đứng hoặc ngồi so với mình. Cũng có thể lấy
+            theo con giáp, theo con số hay chữ người hỏi đưa ra… miễn là theo “linh cơ” lúc xem.</li>
+          <li><b>Chọn quý nhân ngày/đêm.</b> Để “Tự động” thì giờ Mão → Thân dùng quý nhân ngày, còn lại dùng quý nhân đêm.
+            Theo tác giả: trời đã sáng rõ thì dùng quý nhân ngày, trời tối thì dùng quý nhân đêm; ban ngày mà
+            âm u, mưa, sương mù thì cũng chọn <b>quý nhân đêm</b>.</li>
+          <li><b>Đọc khoá</b> ở khung bên phải (hoặc bên dưới trên điện thoại). Khoá tự tính lại mỗi khi bạn đổi một ô.</li>
+        </ol>
+
+        <h3>Các tuỳ chọn khác</h3>
+        <ul>
+          <li><b>Đổi nguyệt tướng:</b> “Sau trung khí” (过气换将) là cách sách dùng; “Sau tiết” (交节换将) là cách thứ hai sách có nêu.
+            Hai cách chênh nhau khoảng nửa tháng.</li>
+          <li><b>Từ 23h tính sang ngày hôm sau:</b> bật thì giờ Tý từ 23h–24h dùng can chi của ngày hôm sau; tắt thì vẫn tính ngày cũ.</li>
+          <li><b>Nhập tay:</b> chọn “Nhập tay” ở ô đầu tiên khi bạn đã có sẵn can ngày, giờ và nguyệt tướng (ví dụ chép từ sách,
+            hoặc đã tra lịch vạn niên). Khi đó ô ngày giờ không được dùng và trang không hiện tứ trụ, tuần không.</li>
+        </ul>
+
+        <h3>Cách đọc kết quả</h3>
+        <ul>
+          <li>Khoá có 4 vị, đọc từ dưới lên: <b>1. Địa phân</b> (方) → <b>2. Tướng thần</b> (将) → <b>3. Quý thần</b> (神) → <b>4. Nhân nguyên</b> (干).
+            Chữ nhỏ bên trái Quý thần và Tướng thần là <b>thần can</b> và <b>tướng can</b> (theo Ngũ tý nguyên độn).</li>
+          <li>Màu viền và chữ theo ngũ hành:
+            <span class="sw el-0">Mộc</span> <span class="sw el-1">Hoả</span> <span class="sw el-2">Thổ</span>
+            <span class="sw el-3">Kim</span> <span class="sw el-4">Thuỷ</span>.</li>
+          <li>Nhãn <b>Vượng / Tướng / Hưu / Tù / Tử</b> tính theo lệnh tháng (nguyệt kiến). Nhãn đỏ
+            <span class="tag tag-k">Tuần không</span> <span class="tag tag-k">Tứ đại không</span> đánh dấu vị lâm không vong.</li>
+          <li>Dòng chữ nhỏ giữa hai vị (“trên khắc dưới”, “dưới sinh trên”…) là quan hệ ngũ hành giữa vị trên và vị dưới.</li>
+          <li>Ô ghi chú dưới khoá cho biết nguyệt tướng đang dùng từ mốc khí nào đến mốc nào. Nếu giờ xem sát mốc,
+            bạn nên đối chiếu lịch vạn niên (tiết khí trang tự tính có thể lệch vài phút).</li>
+          <li>Mục <b>Cách tính</b> ghi từng bước bằng số để đối chiếu với sách. Nút <b>“Chép khoá”</b> chép khoá dạng chữ Hán
+            như sách viết, để dán vào ghi chép.</li>
+        </ul>
+
+        <h3>Ví dụ để thử</h3>
+        <p>Ví dụ trong sách: ngày giờ <b>07/09/2014 13:30</b>, múi giờ <b>UTC+8</b>, địa phân <b>Thân</b>, quý nhân ngày →
+          khoá ra <b>Bính / Đinh Dậu (Thái âm) / Giáp Ngọ (Thắng Quang) / Thân</b>.
+          <button type="button" class="btn btn-sm" id="btnViDu">Điền ví dụ này</button></p>
+      </div>
+    </details>
+  </section>
+
   <main class="wrap">
     <form id="form" class="card" onsubmit="return false">
       <h2>Thông tin xem quẻ</h2>
@@ -96,7 +145,7 @@
   </main>
 
   <footer class="foot">
-    <p>Đánh số: Tý 0 … Hợi 11; Giáp 0 … Quý 9. Tiết khí tính bằng công thức thiên văn, sai số vài phút: nếu giờ xem sát mốc đổi tướng, anh nên đối chiếu lịch vạn niên.
+    <p>Đánh số: Tý 0 … Hợi 11; Giáp 0 … Quý 9. Tiết khí tính bằng công thức thiên văn, sai số vài phút: nếu giờ xem sát mốc đổi tướng, bạn nên đối chiếu lịch vạn niên.
       Vượng suy tính theo lệnh tháng (nguyệt kiến). Giờ dùng là giờ đồng hồ, chưa đổi sang giờ mặt trời thật.</p>
   </footer>
 

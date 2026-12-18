@@ -189,3 +189,23 @@ input:focus-visible, select:focus-visible, .btn:focus-visible {
   .vi-info { grid-column: 1; }
   .tutru { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Hướng dẫn */
+.wrap-guide { max-width: 1100px; margin: 0 auto; padding: 8px 20px 0; }
+.guide { padding: 0; }
+.guide summary {
+  cursor: pointer;
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent);
+  list-style-position: inside;
+}
+.guide summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 12px; }
+.guide-body { padding: 0 20px 16px; font-size: 0.95rem; border-top: 1px solid var(--line); }
+.guide-body h3 { margin: 14px 0 6px; font-size: 1rem; }
+.guide-body ol, .guide-body ul { margin: 0; padding-left: 22px; }
+.guide-body li { margin-bottom: 6px; }
+.guide-body p { margin: 0; }
+.sw { color: #fff; background: var(--elc); border-radius: 999px; padding: 0 8px; font-size: 0.82rem; }
+.btn-sm { min-height: 32px; padding: 3px 12px; font-size: 0.85rem; margin-left: 6px; }

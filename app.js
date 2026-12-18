@@ -221,7 +221,7 @@ if (typeof document !== 'undefined') {
     $('thoiGianGroup').classList.toggle('dim', !auto);
     $('modeHint').textContent = auto
       ? 'Can ngày, chi giờ và nguyệt tướng được tính từ ngày giờ ở trên.'
-      : 'Anh tự chọn can ngày, chi giờ và nguyệt tướng; ô ngày giờ không được dùng.';
+      : 'Bạn tự chọn can ngày, chi giờ và nguyệt tướng; ô ngày giờ không được dùng.';
   }
 
   let lastText = '';
@@ -238,7 +238,7 @@ if (typeof document !== 'undefined') {
       if (!mt) {
         $('ketQua').hidden = true;
         $('loi').hidden = false;
-        $('loi').textContent = 'Anh nhập ngày giờ xem quẻ (hoặc bấm “Bây giờ”).';
+        $('loi').textContent = 'Hãy nhập ngày giờ xem quẻ (hoặc bấm “Bây giờ”).';
         return;
       }
       L = K.lich({
@@ -340,6 +340,25 @@ if (typeof document !== 'undefined') {
       `将神  ${K.GAN[r.tuongCan]}${K.ZHI[r.tuongThan]}（${K.TUONG[r.tuongThan][0]}）`,
       `地分  ${K.ZHI[r.diaPhan]}`].join('\n');
   }
+
+  $('btnViDu').addEventListener('click', () => {
+    $('cheDo').value = 'auto'; syncMode();
+    $('thoiGian').value = '2014-09-07T13:30';
+    tzSel.value = 8;
+    $('diaPhan').value = 8;
+    $('ban').value = 'ngay';
+    $('cachDoiTuong').value = 'khi';
+    $('doiNgay23').checked = true;
+    render();
+    $('khoa').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  // Lần đầu mở trang thì mở sẵn hướng dẫn
+  try {
+    if (!localStorage.getItem('kkq-daXemHuongDan')) {
+      $('huongDan').open = true;
+      localStorage.setItem('kkq-daXemHuongDan', '1');
+    }
+  } catch { $('huongDan').open = true; }
 
   $('btnNow').addEventListener('click', () => { setNow(); render(); });
   $('cheDo').addEventListener('change', () => { syncMode(); render(); });
