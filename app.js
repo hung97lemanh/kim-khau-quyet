@@ -203,10 +203,9 @@ if (typeof document !== 'undefined') {
   tzSel.value = 7;
 
   function setNow() {
-    const n = new Date();
-    $('thoiGian').value = `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}T${pad(n.getHours())}:${pad(n.getMinutes())}`;
-    tzSel.value = String(-n.getTimezoneOffset() / 60 | 0);
-    if (!tzSel.value) tzSel.value = 7;
+    // Giờ hiện tại theo múi giờ đang chọn (mặc định giờ Việt Nam UTC+7)
+    const n = new Date(Date.now() + Number(tzSel.value) * 3600000);
+    $('thoiGian').value = `${n.getUTCFullYear()}-${pad(n.getUTCMonth() + 1)}-${pad(n.getUTCDate())}T${pad(n.getUTCHours())}:${pad(n.getUTCMinutes())}`;
   }
 
   function fmtJD(jd, tz) {
