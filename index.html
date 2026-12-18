@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tính khoá Kim Khẩu Quyết</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Tính khoá Kim Khẩu Quyết <span lang="zh">金口诀起课</span></h1>
+    <p>Theo phép 起课法 (入式歌) trong <i>Kim Khẩu Quyết Huyền Cơ Thấu Giải – Quyển Thượng</i>.</p>
+  </header>
+
+  <main class="wrap">
+    <form id="form" class="card" onsubmit="return false">
+      <h2>Thông tin xem quẻ</h2>
+
+      <div class="field">
+        <label for="cheDo">Cách lấy can ngày, giờ, nguyệt tướng</label>
+        <select id="cheDo">
+          <option value="auto">Tự tính theo ngày giờ</option>
+          <option value="manual">Nhập tay</option>
+        </select>
+        <p class="hint" id="modeHint"></p>
+      </div>
+
+      <fieldset id="thoiGianGroup">
+        <legend>Ngày giờ xem (giờ đồng hồ)</legend>
+        <div class="row">
+          <input type="datetime-local" id="thoiGian" aria-label="Ngày giờ xem">
+          <button type="button" id="btnNow" class="btn">Bây giờ</button>
+        </div>
+        <div class="row two">
+          <div class="field">
+            <label for="tz">Múi giờ</label>
+            <select id="tz"></select>
+          </div>
+          <div class="field">
+            <label for="cachDoiTuong">Đổi nguyệt tướng</label>
+            <select id="cachDoiTuong">
+              <option value="khi">Sau trung khí (过气换将 – sách dùng)</option>
+              <option value="tiet">Sau tiết (交节换将)</option>
+            </select>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="doiNgay23" checked> Từ 23h (giờ Tý) tính sang ngày hôm sau</label>
+      </fieldset>
+
+      <div class="row three">
+        <div class="field">
+          <label for="canNgay">Can ngày</label>
+          <select id="canNgay"></select>
+        </div>
+        <div class="field">
+          <label for="chiGio">Giờ xem</label>
+          <select id="chiGio"></select>
+        </div>
+        <div class="field">
+          <label for="nguyetTuong">Nguyệt tướng</label>
+          <select id="nguyetTuong"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="diaPhan">Địa phân (phương người hỏi đến, đứng, ngồi…)</label>
+        <select id="diaPhan"></select>
+      </div>
+
+      <div class="field">
+        <label for="ban">Quý nhân ngày / đêm</label>
+        <select id="ban">
+          <option value="auto">Tự động (giờ Mão → Thân là ngày)</option>
+          <option value="ngay">Quý nhân ngày 昼贵 (trời sáng)</option>
+          <option value="dem">Quý nhân đêm 夜贵 (trời tối, hoặc âm u, mưa, sương mù)</option>
+        </select>
+        <p class="hint" id="banHint"></p>
+      </div>
+    </form>
+
+    <section class="card" aria-live="polite">
+      <h2>Khoá</h2>
+      <p id="loi" class="error" hidden></p>
+      <div id="ketQua">
+        <div id="tuTru" class="tutru"></div>
+        <div id="khoa" class="khoa"></div>
+        <div class="actions">
+          <button type="button" id="btnCopy" class="btn">Chép khoá (chữ Hán)</button>
+          <span id="copyMsg" class="hint" role="status"></span>
+        </div>
+        <div id="lichBox" class="note"><p id="lichInfo"></p></div>
+        <h3>Cách tính</h3>
+        <ol id="cachTinh" class="steps"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Đánh số: Tý 0 … Hợi 11; Giáp 0 … Quý 9. Tiết khí tính bằng công thức thiên văn, sai số vài phút: nếu giờ xem sát mốc đổi tướng, anh nên đối chiếu lịch vạn niên.
+      Vượng suy tính theo lệnh tháng (nguyệt kiến). Giờ dùng là giờ đồng hồ, chưa đổi sang giờ mặt trời thật.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
